@@ -1,3 +1,4 @@
-https://hub.docker.com/v2/repositories/istio/proxyv2/tags/1.28.8
-https://hub.docker.com/r/istio/proxyv2/tags?name=1.30.8-distroless
-https://hub.docker.com/r/istio/proxyv2/tags?name=1.30.8
+Can we explicitly state the minimum supported version (e.g., TLS 1.2 or higher) and confirm legacy protocols (TLS 1.0/1.1) are disabled?
+The Home app answer says email and password only, with no MFA. It says Fleet Manager MFA "can be enabled", so it sounds optional by default. Also, if SSO (SAML/OIDC) with the utility's own login system is supported, we need to state that as well; if not, then that's fine.
+It states SPAN Support invites homeowners "after verifying a photo of the panel's serial/QR label", which looks like a social engineering gap—any contractor, guest, or former tenant could take a photo of the label. Align this with the ownership transfer section (which also requires proof of address/utility bill), so Support's identity verification process doesn't look weak.
+Besides MFA: did we implement a password policy, lockout and brute-force protection, are there any Cognito advanced security features turned on, and how long do sessions and refresh tokens last?
