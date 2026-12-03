@@ -1,9 +1,1 @@
-Hi Stephen,
-
-Thanks for the feedback and for updating the ticket description. Here is some context on both points:
-
-Affected images: The 6 images listed were what Wiz was flagging at the time I created the ticket. Looking closer at the services repo, I agree the repo builds multiple images, and all of them would be affected by this vulnerability.
-
-Version mismatch: That was my mistake on the child ticket. One of the images was using 4.1.111.Final, and I accidentally included that instead of the 4.2.5.Final version we're actually shipping (which I had noted in the parent ticket).   
-
-Appreciate you flagging this—I’ll double-check asset filtering and version details going forward to help speed up triage.
+Mostly agree. Sonar's Team plan already covers SAST, taint analysis and secrets, so GHAS Code Security ($30/committer) would largely duplicate it. One exception: Secret Protection ($19/committer). Push protection blocks secrets before they land, and Sonar can't do that. Dependabot alerts are free, so we don't need paid SCA unless SBOMs or license compliance are required.
