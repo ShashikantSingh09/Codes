@@ -1,4 +1,9 @@
-Can we explicitly state the minimum supported version (e.g., TLS 1.2 or higher) and confirm legacy protocols (TLS 1.0/1.1) are disabled?
-The Home app answer says email and password only, with no MFA. It says Fleet Manager MFA "can be enabled", so it sounds optional by default. Also, if SSO (SAML/OIDC) with the utility's own login system is supported, we need to state that as well; if not, then that's fine.
-It states SPAN Support invites homeowners "after verifying a photo of the panel's serial/QR label", which looks like a social engineering gap—any contractor, guest, or former tenant could take a photo of the label. Align this with the ownership transfer section (which also requires proof of address/utility bill), so Support's identity verification process doesn't look weak.
-Besides MFA: did we implement a password policy, lockout and brute-force protection, are there any Cognito advanced security features turned on, and how long do sessions and refresh tokens last?
+Hi Stephen,
+
+Thanks for the feedback and for updating the ticket description. Here is some context on both points:
+
+Affected images: The 6 images listed were what Wiz was flagging at the time I created the ticket. Looking closer at the services repo, I agree the repo builds multiple images, and all of them would be affected by this vulnerability.
+
+Version mismatch: That was my mistake on the child ticket. One of the images was using 4.1.111.Final, and I accidentally included that instead of the 4.2.5.Final version we're actually shipping (which I had noted in the parent ticket).   
+
+Appreciate you flagging this—I’ll double-check asset filtering and version details going forward to help speed up triage.
