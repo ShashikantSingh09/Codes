@@ -1,1 +1,9 @@
-Thanks, Vaibhav, good catch. Yes, treat both as exposed. Plain-text secrets in Datadog plus an S3 archive with no expiry means we can't limit who could have seen them.  So we might add Sensitive Data Scanner rules in Datadog to redact these patterns at ingest. Also rotate or revoke the refresh tokens for every affected vehicle connection. G3P-31899 doesn't change this. Those tokens are valid until Smartcar is actually removed and If the nonce is single-use and already consumed, it's low risk, but please confirm that.
+Thanks for checking that, Vaibhav. That changes the nonce risk. If the stored nonce stays valid after provisioning, every logged nonce can still be used for its serial until the next challenge, so treat those as exposed along with the keys.
+
+For resource-registry, can you ask the owners for:
+• Now: issue a fresh challenge for every serial whose nonce shows up in the logs, so the logged ones stop working, and rotate the gateway keys from the same bundles.
+• Fix: make the nonce single-use (clear or invalidate it in validateNonce once provisioning succeeds), along with the log fix.
+
+On SDS: fixing it at the source is the right permanent fix, so I'm fine dropping SDS.
+
+Smartcar rotation: please raise it as its own Cloud ticket linked to G3P-31402. Cloud owns the service and the credentials, so Cloud should do the rotation. Security will track it, and you can add me as a watcher so that I can review the rotation plan.
