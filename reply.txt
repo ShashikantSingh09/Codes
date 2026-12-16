@@ -1,1 +1,3 @@
 The false-positive point comes from the 2023/24 trial, and the product has changed since then. GitHub's secret risk assessment is free on our plan, so let's run it and decide based on real data. If we still don't buy, we can add gitleaks or trufflehog to the CI job for little effort.
+Code Quality's rule-based checks cover only C#, Go, Java, JS/TS, Python and Ruby. Can we check that this covers every language in our customer_prod repos?
+The $10 is the seat price only. GitHub also bills Actions minutes for the CodeQL scans and AI credits for Copilot autofix. Can we add an estimate so the comparison with SonarCloud is fair?
