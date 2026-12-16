@@ -1,9 +1,1 @@
-Thanks for checking that, Vaibhav. That changes the nonce risk. If the stored nonce stays valid after provisioning, every logged nonce can still be used for its serial until the next challenge, so treat those as exposed along with the keys.
-
-For resource-registry, can you ask the owners for:
-• Now: issue a fresh challenge for every serial whose nonce shows up in the logs, so the logged ones stop working, and rotate the gateway keys from the same bundles.
-• Fix: make the nonce single-use (clear or invalidate it in validateNonce once provisioning succeeds), along with the log fix.
-
-On SDS: fixing it at the source is the right permanent fix, so I'm fine dropping SDS.
-
-Smartcar rotation: please raise it as its own Cloud ticket linked to G3P-31402. Cloud owns the service and the credentials, so Cloud should do the rotation. Security will track it, and you can add me as a watcher so that I can review the rotation plan.
+The false-positive point comes from the 2023/24 trial, and the product has changed since then. GitHub's secret risk assessment is free on our plan, so let's run it and decide based on real data. If we still don't buy, we can add gitleaks or trufflehog to the CI job for little effort.
